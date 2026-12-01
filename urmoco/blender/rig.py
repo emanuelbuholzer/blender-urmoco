@@ -24,6 +24,20 @@ BONES = [
 ]
 
 
+def set_bone_selected(pose_bone, state):
+    # Blender 5.0 moved the selection state from Bone to PoseBone
+    if bpy.app.version >= (5, 0, 0):
+        pose_bone.select = state
+    else:
+        pose_bone.bone.select = state
+
+
+def is_bone_selected(pose_bone):
+    if bpy.app.version >= (5, 0, 0):
+        return pose_bone.select
+    return pose_bone.bone.select
+
+
 def has_constraints(target_armature, target_bone):
     for constraint in (
         bpy.data.objects[target_armature].pose.bones[target_bone].constraints
@@ -70,39 +84,28 @@ def apply_q(target_armature, q):
         1
     ] = q[5]
 
-    shoulder_pan_select_prev = (
-        bpy.data.objects[target_armature].pose.bones[BONE_SHOULDER_PAN].bone.select
-    )
-    shoulder_lift_select_prev = (
-        bpy.data.objects[target_armature].pose.bones[BONE_SHOULDER_LIFT].bone.select
-    )
-    elbow_select_prev = (
-        bpy.data.objects[target_armature].pose.bones[BONE_ELBOW].bone.select
-    )
-    wrist_joint_1_select_prev = (
-        bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_1].bone.select
-    )
-    wrist_joint_2_select_prev = (
-        bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_2].bone.select
-    )
-    wrist_joint_3_select_prev = (
-        bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_3].bone.select
-    )
+    pose_bones = bpy.data.objects[target_armature].pose.bones
 
-    bpy.data.objects[target_armature].pose.bones[BONE_SHOULDER_PAN].bone.select = True
-    bpy.data.objects[target_armature].pose.bones[BONE_SHOULDER_LIFT].bone.select = True
-    bpy.data.objects[target_armature].pose.bones[BONE_ELBOW].bone.select = True
-    bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_1].bone.select = True
-    bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_2].bone.select = True
-    bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_3].bone.select = True
+    shoulder_pan_select_prev = is_bone_selected(pose_bones[BONE_SHOULDER_PAN])
+    shoulder_lift_select_prev = is_bone_selected(pose_bones[BONE_SHOULDER_LIFT])
+    elbow_select_prev = is_bone_selected(pose_bones[BONE_ELBOW])
+    wrist_joint_1_select_prev = is_bone_selected(pose_bones[BONE_WRIST_JOINT_1])
+    wrist_joint_2_select_prev = is_bone_selected(pose_bones[BONE_WRIST_JOINT_2])
+    wrist_joint_3_select_prev = is_bone_selected(pose_bones[BONE_WRIST_JOINT_3])
+
+    set_bone_selected(pose_bones[BONE_SHOULDER_PAN], True)
+    set_bone_selected(pose_bones[BONE_SHOULDER_LIFT], True)
+    set_bone_selected(pose_bones[BONE_ELBOW], True)
+    set_bone_selected(pose_bones[BONE_WRIST_JOINT_1], True)
+    set_bone_selected(pose_bones[BONE_WRIST_JOINT_2], True)
+    set_bone_selected(pose_bones[BONE_WRIST_JOINT_3], True)
 
     model_bones_select_prev = []
     if target_armature == ARMATURE_GHOST:
         for bone in BONES:
-            model_bones_select_prev.append(
-                bpy.data.objects[ARMATURE_MODEL].pose.bones[bone].bone.select
-            )
-            bpy.data.objects[ARMATURE_MODEL].pose.bones[bone].bone.select = False
+            model_bone = bpy.data.objects[ARMATURE_MODEL].pose.bones[bone]
+            model_bones_select_prev.append(is_bone_selected(model_bone))
+            set_bone_selected(model_bone, False)
 
     bpy.ops.pose.visual_transform_apply()
 
@@ -118,28 +121,17 @@ def apply_q(target_armature, q):
 
     if target_armature == ARMATURE_GHOST:
         for i, bone in enumerate(BONES):
-            bpy.data.objects[ARMATURE_MODEL].pose.bones[
-                bone
-            ].bone.select = model_bones_select_prev[i]
+            set_bone_selected(
+                bpy.data.objects[ARMATURE_MODEL].pose.bones[bone],
+                model_bones_select_prev[i],
+            )
 
-    bpy.data.objects[target_armature].pose.bones[
-        BONE_SHOULDER_PAN
-    ].bone.select = shoulder_pan_select_prev
-    bpy.data.objects[target_armature].pose.bones[
-        BONE_SHOULDER_LIFT
-    ].bone.select = shoulder_lift_select_prev
-    bpy.data.objects[target_armature].pose.bones[
-        BONE_ELBOW
-    ].bone.select = elbow_select_prev
-    bpy.data.objects[target_armature].pose.bones[
-        BONE_WRIST_JOINT_1
-    ].bone.select = wrist_joint_1_select_prev
-    bpy.data.objects[target_armature].pose.bones[
-        BONE_WRIST_JOINT_2
-    ].bone.select = wrist_joint_2_select_prev
-    bpy.data.objects[target_armature].pose.bones[
-        BONE_WRIST_JOINT_3
-    ].bone.select = wrist_joint_3_select_prev
+    set_bone_selected(pose_bones[BONE_SHOULDER_PAN], shoulder_pan_select_prev)
+    set_bone_selected(pose_bones[BONE_SHOULDER_LIFT], shoulder_lift_select_prev)
+    set_bone_selected(pose_bones[BONE_ELBOW], elbow_select_prev)
+    set_bone_selected(pose_bones[BONE_WRIST_JOINT_1], wrist_joint_1_select_prev)
+    set_bone_selected(pose_bones[BONE_WRIST_JOINT_2], wrist_joint_2_select_prev)
+    set_bone_selected(pose_bones[BONE_WRIST_JOINT_3], wrist_joint_3_select_prev)
 
     bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_3].constraints[
         CONSTRAINT_IK
@@ -152,31 +144,21 @@ def apply_q(target_armature, q):
 
 
 def get_q(target_armature):
-    shoulder_pan_select_prev = (
-        bpy.data.objects[target_armature].pose.bones[BONE_SHOULDER_PAN].bone.select
-    )
-    shoulder_lift_select_prev = (
-        bpy.data.objects[target_armature].pose.bones[BONE_SHOULDER_LIFT].bone.select
-    )
-    elbow_select_prev = (
-        bpy.data.objects[target_armature].pose.bones[BONE_ELBOW].bone.select
-    )
-    wrist_joint_1_select_prev = (
-        bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_1].bone.select
-    )
-    wrist_joint_2_select_prev = (
-        bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_2].bone.select
-    )
-    wrist_joint_3_select_prev = (
-        bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_3].bone.select
-    )
+    pose_bones = bpy.data.objects[target_armature].pose.bones
 
-    bpy.data.objects[target_armature].pose.bones[BONE_SHOULDER_PAN].bone.select = True
-    bpy.data.objects[target_armature].pose.bones[BONE_SHOULDER_LIFT].bone.select = True
-    bpy.data.objects[target_armature].pose.bones[BONE_ELBOW].bone.select = True
-    bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_1].bone.select = True
-    bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_2].bone.select = True
-    bpy.data.objects[target_armature].pose.bones[BONE_WRIST_JOINT_3].bone.select = True
+    shoulder_pan_select_prev = is_bone_selected(pose_bones[BONE_SHOULDER_PAN])
+    shoulder_lift_select_prev = is_bone_selected(pose_bones[BONE_SHOULDER_LIFT])
+    elbow_select_prev = is_bone_selected(pose_bones[BONE_ELBOW])
+    wrist_joint_1_select_prev = is_bone_selected(pose_bones[BONE_WRIST_JOINT_1])
+    wrist_joint_2_select_prev = is_bone_selected(pose_bones[BONE_WRIST_JOINT_2])
+    wrist_joint_3_select_prev = is_bone_selected(pose_bones[BONE_WRIST_JOINT_3])
+
+    set_bone_selected(pose_bones[BONE_SHOULDER_PAN], True)
+    set_bone_selected(pose_bones[BONE_SHOULDER_LIFT], True)
+    set_bone_selected(pose_bones[BONE_ELBOW], True)
+    set_bone_selected(pose_bones[BONE_WRIST_JOINT_1], True)
+    set_bone_selected(pose_bones[BONE_WRIST_JOINT_2], True)
+    set_bone_selected(pose_bones[BONE_WRIST_JOINT_3], True)
 
     prev_ik_ctrl_transform = (
         bpy.data.objects[target_armature]
@@ -225,24 +207,12 @@ def get_q(target_armature):
     ):
         constraint.enabled = prev_ik_ctrl_constraints_enabled[i]
 
-    bpy.data.objects[target_armature].pose.bones[
-        BONE_SHOULDER_PAN
-    ].bone.select = shoulder_pan_select_prev
-    bpy.data.objects[target_armature].pose.bones[
-        BONE_SHOULDER_LIFT
-    ].bone.select = shoulder_lift_select_prev
-    bpy.data.objects[target_armature].pose.bones[
-        BONE_ELBOW
-    ].bone.select = elbow_select_prev
-    bpy.data.objects[target_armature].pose.bones[
-        BONE_WRIST_JOINT_1
-    ].bone.select = wrist_joint_1_select_prev
-    bpy.data.objects[target_armature].pose.bones[
-        BONE_WRIST_JOINT_2
-    ].bone.select = wrist_joint_2_select_prev
-    bpy.data.objects[target_armature].pose.bones[
-        BONE_WRIST_JOINT_3
-    ].bone.select = wrist_joint_3_select_prev
+    set_bone_selected(pose_bones[BONE_SHOULDER_PAN], shoulder_pan_select_prev)
+    set_bone_selected(pose_bones[BONE_SHOULDER_LIFT], shoulder_lift_select_prev)
+    set_bone_selected(pose_bones[BONE_ELBOW], elbow_select_prev)
+    set_bone_selected(pose_bones[BONE_WRIST_JOINT_1], wrist_joint_1_select_prev)
+    set_bone_selected(pose_bones[BONE_WRIST_JOINT_2], wrist_joint_2_select_prev)
+    set_bone_selected(pose_bones[BONE_WRIST_JOINT_3], wrist_joint_3_select_prev)
 
     return q
 
