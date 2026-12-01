@@ -19,5 +19,5 @@ pytest-mock==3.10.0
 pytest-timeout==2.1.0
 tomli==2.0.1
 typing-extensions==4.4.0
-ur-rtde==1.5.5
+ur-rtde==1.6.6
 xdg==5.1.1
