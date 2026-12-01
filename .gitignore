@@ -6,3 +6,5 @@ venv
 .coverage
 __pycache__/
 wheels/
+.venvs/
+blender/

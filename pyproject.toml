@@ -1,0 +1,37 @@
+[project]
+name = "urmoco"
+version = "0.5.0"
+description = "Blender Universal Robot Motion Control"
+readme = "README.md"
+authors = [
+    { name = "Emanuel Buholzer", email = "emanuel0xb@gmail.com" }
+]
+
+# Blender 3.6 bundles Python 3.10, 4.5 bundles 3.11 and 5.2 bundles 3.13.
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "ur-rtde==1.6.6",
+    "xdg>=6.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7",
+    "pytest-asyncio",
+    "pytest-cov",
+    "pytest-mock",
+    "pytest-timeout",
+
+    # Match the numpy each Blender version ships with
+    "numpy==1.23.5; python_version < '3.11'", # 3.6 LTS
+    "numpy==1.26.4; python_version >= '3.11' and python_version < '3.13'", # 4.5 LTS
+    "numpy==2.3.4; python_version >= '3.13'", # 5.2 LTS
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+addopts = "-ra -q --cov urmoco"
+testpaths = ["urmoco"]
+asyncio_default_fixture_loop_scope = "function"

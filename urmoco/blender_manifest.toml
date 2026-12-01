@@ -5,10 +5,20 @@ name = "URMoco"
 tagline = "Blender Universal Robot Motion Control"
 maintainer = "Emanuel Buholzer <emanuel0xb@gmail.com>"
 type = "add-on"
-blender_version_min = "5.2.0"
+blender_version_min = "4.5.0"
 platforms = ["linux-x64"]
-license = ["None"]
+license = ["SPDX:GPL-3.0-or-later"]
 wheels = [
+  "./wheels/ur_rtde-1.6.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
   "./wheels/ur_rtde-1.6.6-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
-  "./wheels/xdg-6.0.0-py3-none-any.whl"
+  "./wheels/xdg-6.0.0-py3-none-any.whl",
+]
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/*.zip",
+  ".pytest_cache/",
+  "test_*.py",
 ]
