@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+id = "urmoco"
+version = "0.5.0"
+name = "URMoco"
+tagline = "Blender Universal Robot Motion Control"
+maintainer = "Emanuel Buholzer <emanuel0xb@gmail.com>"
+type = "add-on"
+blender_version_min = "5.2.0"
+platforms = ["linux-x64"]
+license = ["None"]
+wheels = [
+  "./wheels/ur_rtde-1.6.6-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "./wheels/xdg-6.0.0-py3-none-any.whl"
+]
