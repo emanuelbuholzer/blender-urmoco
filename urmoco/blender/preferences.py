@@ -1,6 +1,8 @@
 import bpy
 from bpy.props import FloatProperty, StringProperty
 
+from .. import __package__ as base_package
+
 
 def get_preferences_property_group(config):
     class URMocoPreferences(bpy.types.PropertyGroup):
@@ -11,7 +13,7 @@ def get_preferences_property_group(config):
 
 
 class Preferences(bpy.types.AddonPreferences):
-    bl_idname = "urmoco"
+    bl_idname = base_package
 
     def draw(self, context):
         layout = self.layout
