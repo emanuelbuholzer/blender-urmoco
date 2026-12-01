@@ -1,9 +1,9 @@
 import logging
 import time
 
-from urmoco.backend.cycle import run_cycle
-from urmoco.backend.robot import RobotClient
-from urmoco.backend.state import get_initial_state
+from .cycle import run_cycle
+from .robot import RobotClient
+from .state import get_initial_state
 
 logger = logging.getLogger(__name__)
 

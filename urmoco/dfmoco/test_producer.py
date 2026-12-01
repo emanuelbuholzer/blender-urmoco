@@ -4,8 +4,8 @@ from unittest.mock import AsyncMock, Mock, call
 
 import pytest
 
-from urmoco.dfmoco import producer
-from urmoco.dfmoco.state import DFMocoState
+from . import producer
+from .state import DFMocoState
 
 
 @pytest.fixture

@@ -3,14 +3,14 @@ import queue
 
 import bpy
 
-from urmoco.scheduler import Scheduler
-from urmoco.config import Config
-from urmoco.blender.sync import get_urmoco_sync
-from urmoco.blender.operators.base_modal_operator import \
+from ...scheduler import Scheduler
+from ...config import Config
+from ..sync import get_urmoco_sync
+from .base_modal_operator import \
     get_synced_modal_operator_class
-from urmoco.blender.rig import set_ghost_hidden
-from urmoco.blender.state import get_mode, set_mode, set_status_text
-from urmoco.mode import Mode
+from ..rig import set_ghost_hidden
+from ..state import get_mode, set_mode, set_status_text
+from ...mode import Mode
 
 logger = logging.getLogger(__name__)
 

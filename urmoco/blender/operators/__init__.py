@@ -1,5 +1,5 @@
-from urmoco.scheduler import Scheduler
-from urmoco.config import Config
+from ...scheduler import Scheduler
+from ...config import Config
 
 
 def get_operators(config: Config, scheduler: Scheduler):

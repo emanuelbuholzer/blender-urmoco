@@ -2,11 +2,11 @@ import logging
 
 import bpy
 
-from urmoco.scheduler import Scheduler
-from urmoco.config import Config
-from urmoco.blender.operators.base_modal_operator import \
+from ...scheduler import Scheduler
+from ...config import Config
+from .base_modal_operator import \
     get_synced_modal_operator_class
-from urmoco.blender.state import Mode, get_mode, set_mode, set_status_text
+from ..state import Mode, get_mode, set_mode, set_status_text
 
 logger = logging.getLogger(__name__)
 

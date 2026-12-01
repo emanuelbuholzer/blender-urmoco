@@ -1,10 +1,10 @@
 import logging
 import queue
 
-from urmoco.blender.handlers import handle_reqs
-from urmoco.blender.state import Mode, get_mode, get_running_in_modal
-from urmoco.config import Config
-from urmoco.scheduler import Scheduler
+from .handlers import handle_reqs
+from .state import Mode, get_mode, get_running_in_modal
+from ..config import Config
+from ..scheduler import Scheduler
 
 logger = logging.getLogger(__name__)
 

@@ -23,7 +23,7 @@ if "bpy" in sys.modules:
     import bpy
     from xdg import XDG_CACHE_HOME
 
-    from urmoco.scheduler import Scheduler
+    from .scheduler import Scheduler
 
     from .backend.proc import run as run_urmoco
     from .blender.messagebox import MessageBox

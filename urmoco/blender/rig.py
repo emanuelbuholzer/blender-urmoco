@@ -1,7 +1,7 @@
 import bpy
 from mathutils import Matrix
 
-from urmoco.blender.constants import (ARMATURE_GHOST, ARMATURE_MODEL,
+from .constants import (ARMATURE_GHOST, ARMATURE_MODEL,
                                       BONE_ELBOW, BONE_IK_CONTROL,
                                       BONE_SHOULDER_LIFT, BONE_SHOULDER_PAN,
                                       BONE_WRIST_JOINT_1, BONE_WRIST_JOINT_2,

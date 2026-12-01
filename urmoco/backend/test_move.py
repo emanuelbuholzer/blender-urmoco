@@ -1,8 +1,8 @@
 from unittest.mock import Mock
 
-from urmoco.backend.move import handle_move
-from urmoco.backend.state import get_initial_state
-from urmoco.config import Config
+from .move import handle_move
+from .state import get_initial_state
+from ..config import Config
 
 
 def test_move_reaching_target():

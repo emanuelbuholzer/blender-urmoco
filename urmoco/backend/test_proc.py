@@ -24,7 +24,7 @@ def test_run(mocker):
     run_cycle.side_effect = Exception("just_to_end_this")
 
     # Act
-    from urmoco.backend.proc import run
+    from .proc import run
 
     run(config, urmoco_in_queue, dfmoco_in_queue, urmoco_out_queue, dfmoco_out_queue)
 

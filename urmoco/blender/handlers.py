@@ -2,9 +2,9 @@ import logging
 
 import bpy
 
-from urmoco.blender.rig import set_ghost_hidden
-from urmoco.blender.state import Mode, set_mode, set_status_text
-from urmoco.scheduler import Scheduler
+from .rig import set_ghost_hidden
+from .state import Mode, set_mode, set_status_text
+from ..scheduler import Scheduler
 
 logger = logging.getLogger(__name__)
 

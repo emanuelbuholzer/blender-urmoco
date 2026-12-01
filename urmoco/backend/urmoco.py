@@ -3,7 +3,7 @@ import time
 
 import numpy as np
 
-from urmoco.backend.robot import RobotClient
+from .robot import RobotClient
 
 logger = logging.getLogger(__name__)
 

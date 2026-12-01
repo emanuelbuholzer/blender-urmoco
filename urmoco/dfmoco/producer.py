@@ -4,7 +4,7 @@ import queue
 from asyncio import StreamWriter
 from multiprocessing import Queue
 
-from urmoco.dfmoco.state import DFMocoState
+from .state import DFMocoState
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.DEBUG)

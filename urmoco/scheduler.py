@@ -2,8 +2,8 @@ import logging
 import multiprocessing as mp
 import multiprocessing.context
 
-from urmoco.backend.proc import run as run_backend
-from urmoco.dfmoco.proc import run as run_df
+from .backend.proc import run as run_backend
+from .dfmoco.proc import run as run_df
 
 logger = logging.getLogger(__name__)
 

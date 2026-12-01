@@ -2,10 +2,10 @@ import logging
 import queue
 import time
 
-from urmoco.backend.dfmoco import handle_dfmoco_request
-from urmoco.backend.modes import apply_modes
-from urmoco.backend.move import handle_move
-from urmoco.backend.urmoco import handle_urmoco_request
+from .dfmoco import handle_dfmoco_request
+from .modes import apply_modes
+from .move import handle_move
+from .urmoco import handle_urmoco_request
 
 logger = logging.getLogger(__name__)
 

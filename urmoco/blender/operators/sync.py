@@ -1,13 +1,13 @@
 import logging
 
-from urmoco.scheduler import Scheduler
-from urmoco.config import Config
-from urmoco.blender.constants import (ARMATURE_GHOST, ARMATURE_MODEL,
+from ...scheduler import Scheduler
+from ...config import Config
+from ..constants import (ARMATURE_GHOST, ARMATURE_MODEL,
                                       BONE_IK_CONTROL)
-from urmoco.blender.operators.base_modal_operator import \
+from .base_modal_operator import \
     get_synced_modal_operator_class
-from urmoco.blender.rig import apply_q, get_q, has_constraints
-from urmoco.blender.state import Mode, get_mode, set_status_text
+from ..rig import apply_q, get_q, has_constraints
+from ..state import Mode, get_mode, set_status_text
 
 logger = logging.getLogger(__name__)
 

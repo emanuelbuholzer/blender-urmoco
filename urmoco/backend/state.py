@@ -1,4 +1,4 @@
-from urmoco.config import Config
+from ..config import Config
 
 config = Config({})
 

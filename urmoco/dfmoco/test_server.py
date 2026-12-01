@@ -36,7 +36,7 @@ def test_clear_queue():
     q.put({"type": "some_other_message"})
     q.put({"type": "some_some_message"})
 
-    from urmoco.dfmoco import server
+    from . import server
 
     # Act
     server.clear_queue(q)
@@ -51,7 +51,7 @@ async def test_clear_queues_on_new_session(mocker, in_queue, out_queue, reader, 
     create_task = mocker.patch("asyncio.create_task")
     gather = mocker.patch("asyncio.gather", new_callable=AsyncMock)
 
-    from urmoco.dfmoco import server
+    from . import server
 
     connection_handler = server.get_connection_handler(in_queue, out_queue)
     server.clear_queue = Mock()

@@ -1,6 +1,6 @@
 import bpy
 
-from urmoco.blender.state import Mode, get_mode, get_status_text
+from .state import Mode, get_mode, get_status_text
 
 
 class URMocoPanel(bpy.types.Panel):

@@ -5,8 +5,8 @@ from dashboard_client import DashboardClient
 from rtde_control import RTDEControlInterface
 from rtde_receive import RTDEReceiveInterface
 
-from urmoco.backend.robot import RobotClient
-from urmoco.config import Config
+from .robot import RobotClient
+from ..config import Config
 
 
 def test_connect(mocker):

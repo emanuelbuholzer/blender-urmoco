@@ -1,6 +1,6 @@
 import bpy
 
-from urmoco.mode import Mode
+from ..mode import Mode
 
 
 class URMocoState(bpy.types.PropertyGroup):
